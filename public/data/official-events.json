@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T09:00:48.108Z",
+  "generatedAt": "2026-12-01T16:05:14.221Z",
   "events": [
     {
       "id": "event-59e4b306e8d6",
@@ -20,6 +20,16 @@
       "allDay": false,
       "url": "https://jp.finalfantasyxiv.com/lodestone/special/freelogincampaign/",
       "description": "製品版を登録済みで、全サービスアカウントに利用日数がなく、未契約期間が連続150日以上の方が対象。ランチャーへのログインから最大30日間無料で遊べます。キャンペーン終了は1月14日23:59頃です。"
+    },
+    {
+      "id": "campaign-d7e2ea535f5f",
+      "type": "campaign",
+      "title": "マウント「でぶ黒チョコボ」が当たる！Xフォロー＆RPキャンペーン 第2弾実施！",
+      "start": "2026-11-17",
+      "end": "2026-12-29",
+      "allDay": true,
+      "description": "「白銀のワンダラー」への冒険準備キャンペーンの開催を記念したXフォロー＆RPキャンペーン、第2弾が実施されます！ 抽選で140名様にマウント「でぶ黒チョコボ」をプレゼント！ 公式Xアカウントをフォロー&対象ポストをリポストするだけで応募できますので、ふるってご応募ください。 「白銀のワンダラー」への冒険準備キャンペーンとは？ FFXIV史上最長となる最大30日間の無料ログ...",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/d7e2ea535f5f4064952bcd93d0e284de48d2c20b"
     },
     {
       "id": "campaign-fe7427cabf03",
@@ -44,12 +54,12 @@
     {
       "id": "maintenance-2026-12-01T15:00",
       "type": "maintenance",
-      "title": "全ワールド メンテナンス作業のお知らせ(12/1)",
+      "title": "全ワールド メンテナンス作業 終了時間変更のお知らせ(12/1)",
       "start": "2026-12-01T15:00:00+09:00",
-      "end": "2026-12-01T19:00:00+09:00",
+      "end": "2026-12-01T18:50:00+09:00",
       "allDay": false,
       "description": "パッチ7.58 HotFixesに伴う全ワールドメンテナンスで、作業中はゲームを利用できません。開始30分前からDCトラベル等も停止し、終了時刻は変更される場合があります。過去のコンテンツリプレイは再生不可になります。",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/f8176837f964270480a0491fefc6be47842ed8a8"
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/38fc5eb485fdbb519e2fc5e83c536ecc2aa77117"
     },
     {
       "id": "event-479290132698",
