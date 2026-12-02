@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T16:05:14.221Z",
+  "generatedAt": "2026-12-02T15:07:16.662Z",
   "events": [
     {
       "id": "event-59e4b306e8d6",
@@ -70,6 +70,16 @@
       "allDay": false,
       "description": "対象コンテンツやチャレンジで希少トームストーンを集め、ウォロン・ホルンなどと交換するイベント。公式期間は12月1日17:00頃～1月12日16:59頃ですが、初日は19:00頃まで全ワールドメンテナンス予定です。",
       "url": "https://jp.finalfantasyxiv.com/lodestone/special/mogmog-collection/202612/v261tbo7cq"
+    },
+    {
+      "id": "broadcast-191309a44849",
+      "type": "broadcast",
+      "title": "「第94回 FFXIV PLL」12月4日（金）、放送迫る！",
+      "start": "2026-12-04T20:00:00+09:00",
+      "end": "2026-12-04T21:00:00+09:00",
+      "allDay": false,
+      "description": "「第94回 FFXIV PLL」は 12月4日（金）20:00頃 より開始予定です。どうぞご視聴ください！ 第94回 FFXIVプロデューサーレターLIVE 日時 2026年12月4日（金）20:00頃～",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/191309a4484918ca450c38bd5f554b1bc3f23f42"
     }
   ]
 }
