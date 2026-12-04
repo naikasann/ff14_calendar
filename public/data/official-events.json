@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:59:15.164Z",
+  "generatedAt": "2026-12-04T20:51:09.065Z",
   "events": [
     {
       "id": "campaign-7e1c4366a70f",
@@ -40,6 +40,16 @@
       "allDay": false,
       "description": "対象コンテンツやチャレンジで希少トームストーンを集め、マウントなどと交換するイベント。ウォロン・ホルンには交換手形10個と天文2章100個が必要。Part1の手形も使え、Part2では天文2章30個で手形1個と交換できます。",
       "url": "https://jp.finalfantasyxiv.com/lodestone/special/mogmog-collection/202612/v261tbo7cq"
+    },
+    {
+      "id": "maintenance-2026-12-07T19:00",
+      "type": "maintenance",
+      "title": "オセアニアデータセンター移設に伴う全ワールドメンテナンス作業のお知らせ(12/7-8)",
+      "start": "2026-12-07T19:00:00+09:00",
+      "end": "2026-12-08T19:00:00+09:00",
+      "allDay": false,
+      "description": "[メンテナンス] オセアニアデータセンター移設に伴う全ワールドメンテナンス作業のお知らせ(12/7-8)。日時は変更される場合があります。最新情報は公式ページをご確認ください。",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/64b410de466681913511d92615aa0ab8ca21339e"
     },
     {
       "id": "event-eaed09e82cbe-19",
