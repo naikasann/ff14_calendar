@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:27:29.320Z",
+  "generatedAt": "2026-12-10T09:38:32.701Z",
   "events": [
     {
       "id": "campaign-7e1c4366a70f",
@@ -50,6 +50,16 @@
       "allDay": false,
       "description": "[続報] オセアニアデータセンター移設に伴う全ワールドメンテナンス作業 終了時間変更のお知らせ(12/7-8)。日時は変更される場合があります。最新情報は公式ページをご確認ください。",
       "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/bcb1fe242e2e6701b83e9d4fe14392e3fb320112"
+    },
+    {
+      "id": "event-6b6cd310cc96",
+      "type": "event",
+      "title": "「星芒祭」12月17日（木）より開催！",
+      "start": "2026-12-17",
+      "end": "2026-12-18",
+      "allDay": true,
+      "description": "今年も星神へ祈りを捧げる祝祭「星芒祭」の季節がやってきました。星芒マーケットが開かれるほか、各都市や冒険者居住区がきらびやかに飾り付けられて冬の景色を鮮やかに彩ります。 詳しくは『 こちら 』をご覧ください。",
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/6b6cd310cc96f206f153e820323328eea4703eae"
     },
     {
       "id": "event-eaed09e82cbe-19",
