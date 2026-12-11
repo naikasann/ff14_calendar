@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-04T08:59:06.360577+00:00",
+  "reviewedAt": "2026-12-11T09:03:11.490507+00:00",
   "eventOverrides": {
     "campaign-08eed83e8433": {
       "type": "campaign",
@@ -304,6 +304,14 @@
       "end": "2026-12-20T17:00:00+09:00",
       "allDay": false,
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/eaed09e82cbe3b287028b239b540eafde44352e7"
+    },
+    "event-6b6cd310cc96": {
+      "type": "event",
+      "title": "星芒祭2026「いま蘇る、聖人のソリ」",
+      "start": "2026-12-17T17:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "allDay": false,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td"
     }
   },
   "summaryOverrides": {
@@ -352,7 +360,8 @@
     "maintenance-2026-12-01T15:00": "パッチ7.58 HotFixesに伴う全ワールドメンテナンスで、作業中はゲームを利用できません。開始30分前からDCトラベル等も停止し、終了時刻は変更される場合があります。過去のコンテンツリプレイは再生不可になります。",
     "campaign-d7e2ea535f5f": "公式Xをフォローし対象ポストをリポストすると、抽選で140名にマウント「でぶ黒チョコボ」をプレゼント。公開アカウントが必要で引用リポストは対象外。応募は12月14日23:59頃まで、開始時刻は未公表です。",
     "event-eaed09e82cbe-19": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。",
-    "event-eaed09e82cbe-20": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。"
+    "event-eaed09e82cbe-20": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。",
+    "event-6b6cd310cc96": "レベル15から参加できる冬のシーズナルイベント。ミィ・ケット野外音楽堂のアム・ガランジからクエストを受注し、マウントや庭具、調度品を入手できます。クエストの受注・進行は開催期間中のみ。開始・終了は頃表記です。"
   },
   "excludedIds": [
     "maintenance-2026-09-08T15:00",
@@ -472,7 +481,12 @@
     "campaign-93d11516a58b",
     "event-9217f5b00f38",
     "event-b1f6d5a5cf7e",
-    "event-eaed09e82cbe"
+    "event-eaed09e82cbe",
+    "event-fbefcdfb376b",
+    "maintenance-2026-12-07T19:00",
+    "event-67d84264c508",
+    "season-67d84264c508",
+    "event-c030a3f099fc"
   ],
   "extraEvents": [],
   "reviewNotes": {
@@ -747,6 +761,34 @@
         "event-fbefcdfb376b"
       ],
       "policy": "X第2弾は12月1日～14日23:59頃。開始時刻は未公表のため終日範囲で保持しendは翌日排他、締切を概要に明記。ジャンプフェスタは各日9:00～17:00の2件に分割し夜間を含めない。元記事の単一枠IDは重複防止で除外。モグコレ概要から終了済みメンテナンス予告を除去。全記事の日時は日本時間。既存のカフェ除外と日時未確定の報酬期限の除外を維持。"
+    },
+    "2026-12-11": {
+      "updated": [
+        "event-6b6cd310cc96"
+      ],
+      "removedEnded": [
+        "event-fbefcdfb376b",
+        "maintenance-2026-12-07T19:00"
+      ],
+      "excludedArticles": [
+        {
+          "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/67d84264c508966a45eff3f2a77ff6de8d60b03a",
+          "reason": "闘獣練シーズン2はパッチ8.0メンテナンス開始まで。終了日時未確定。"
+        },
+        {
+          "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/c030a3f099fcd27a34997952d4b2d0b661f3d8b1",
+          "reason": "ベンチマーク公開は期間イベントではない。記念スクリーンショットキャンペーンは近日開催予定のみで日時未公表。"
+        }
+      ],
+      "maintenance": "12月7～8日の全ワールド・Lodestone・コンパニオン作業は終了済み。今後のメンテナンス告知なし。",
+      "unchanged": [
+        "campaign-7e1c4366a70f",
+        "campaign-d7e2ea535f5f",
+        "event-479290132698",
+        "event-eaed09e82cbe-19",
+        "event-eaed09e82cbe-20"
+      ],
+      "policy": "星芒祭を公式特設ページで確認し、単日枠を12月17日17:00頃～31日23:59頃へ修正。X第3弾は詳細後日のため日程予告のみとして除外継続。物販・再販売・既存のカフェ除外も継続。"
     }
   }
 }
