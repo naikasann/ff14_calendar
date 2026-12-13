@@ -196,7 +196,19 @@ button.week-day:hover, button.week-day:focus-visible { background: #303740; outl
 .track.campaign { background: #30363e; color: #c6cfd9; }
 .track.maintenance, .track.patch { background: #52373f; color: #ffccd0; }
 .track.broadcast, .track.pvp, .track.season { color: #e1cff4; background: #413951; }
-.track.official:hover { filter: brightness(1.23); }
+.track.housing { cursor: pointer; }
+.track:hover, .track:focus-visible { filter: brightness(1.23); }
+.housing-dialog { width: min(510px, calc(100% - 24px)); max-width: none; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); }
+.housing-dialog::backdrop { background: rgba(10,12,16,.8); }
+.housing-dialog .calendar-add-button { font-size: 13px; padding: 0 10px; min-height: 44px; }
+.housing-dates { font-size: 15px; line-height: 1.8; margin: 16px 0 4px; }
+.housing-dates span { white-space: nowrap; }
+.housing-hint { color: #bec9d8; font-size: 13px; line-height: 1.7; margin: 6px 0 0; }
+.housing-dialog .export-event-buttons { margin-block: 18px 12px; }
+@media (max-width: 540px) {
+  .housing-dialog .event-modal-heading h2 { font-size: 16px; }
+  .housing-dates { font-size: 14px; }
+}
 @container (max-width: 136px) {
   .housing-prefix { display: none; }
 }

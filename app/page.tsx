@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarWeek, UpcomingHighlights, type CalendarFilter } from "./calendar-week";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getOfficialEventLastDate, getOfficialEventStatus } from "./official-event-status";
 
 import {
@@ -309,9 +309,62 @@ function OfficialEventModal({ events, now, onClose }: { events: OfficialEvent[];
   );
 }
 
+type HousingPeriod = ReturnType<typeof getHousingCycle>;
+
+function HousingCalendarActions({ housing }: { housing: HousingPeriod }) {
+  const event: CalendarEvent = {
+    fileName: `housing-${housing.phase}-${formatDateKey(housing.phaseStart)}`,
+    title: `FF14 ハウジング：${housing.phaseLabel}`,
+    description: `ハウジング土地抽選の${housing.phaseLabel}です。${housing.rangeLabel}`,
+    start: housing.phaseStart,
+    endExclusive: housing.nextPhaseDate,
+  };
+  return (
+    <div className="export-event-buttons">
+      <button className="calendar-add-button housing-add-button" type="button" onClick={() => downloadCalendarEvent(event)}>
+        <Icon name="calendar" />.icsで追加
+      </button>
+      <a className="calendar-add-button google-calendar-button" href={getGoogleCalendarUrl(event)} target="_blank" rel="noreferrer">
+        Googleカレンダーに追加<Icon name="external" />
+      </a>
+    </div>
+  );
+}
+
+function HousingCalendarDialog({ housing, onClose }: { housing: HousingPeriod; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  return (
+    <dialog ref={dialog} className="housing-dialog" aria-labelledby="housing-dialog-title"
+      onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className="event-modal">
+        <div className="event-modal-heading">
+          <div>
+            <p className="eyebrow">ハウジング抽選</p>
+            <h2 id="housing-dialog-title">{housing.phaseLabel}をカレンダーに追加</h2>
+          </div>
+          <button type="button" className="event-modal-close" onClick={onClose} aria-label="閉じる">×</button>
+        </div>
+        <p className="housing-dates">
+          <span>{formatJapaneseDate(housing.phaseStart)}</span> ～ <span>{formatJapaneseDate(housing.phaseEnd)}</span>
+        </p>
+        <p className="housing-hint">期間全体を終日予定として登録します（{housing.phaseLength}日間）。</p>
+        <HousingCalendarActions housing={housing} />
+        <p className="housing-hint">Googleカレンダーは開いた画面で「保存」を押してください。AppleカレンダーやOutlookには .ics を使えます。</p>
+      </div>
+    </dialog>
+  );
+}
+
 function MonthCalendar({ today, now }: { today: CalendarDate; now: number | null }) {
   const [month, setMonth] = useState<CalendarDate>({ year: today.year, month: today.month, day: 1 });
   const [filter, setFilter] = useState<CalendarFilter>("all");
+  const [selectedHousing, setSelectedHousing] = useState<HousingPeriod | null>(null);
   const [selectedOfficialEvents, setSelectedOfficialEvents] = useState<OfficialEvent[] | null>(null);
   useEffect(() => {
     setMonth({ year: today.year, month: today.month, day: 1 });
@@ -344,11 +397,13 @@ function MonthCalendar({ today, now }: { today: CalendarDate; now: number | null
         <div className="calendar-grid">
           {Array.from({ length: days.length / 7 }, (_, index) => (
             <CalendarWeek key={formatDateKey(days[index * 7])} dates={days.slice(index * 7, index * 7 + 7)}
-              month={month.month} filter={filter} today={today} now={now} onSelect={setSelectedOfficialEvents} />
+              month={month.month} filter={filter} today={today} now={now}
+              onSelect={setSelectedOfficialEvents} onSelectHousing={setSelectedHousing} />
           ))}
         </div>
       </div>
-      <p className="calendar-note">日付でその日の公式予定、予定の帯で各イベントの詳細を確認できます。フロントラインは8日周期、ハウジングは5日＋4日の抽選周期をもとに算出しています。</p>
+      <p className="calendar-note">ハウジングの帯を押すと、応募期間や結果発表期間をカレンダーに追加できます。日付でその日の公式予定、イベントの帯で詳細を確認できます。フロントラインは8日周期、ハウジングは5日＋4日の抽選周期をもとに算出しています。</p>
+      {selectedHousing && <HousingCalendarDialog housing={selectedHousing} onClose={() => setSelectedHousing(null)} />}
       {selectedOfficialEvents && <OfficialEventModal events={selectedOfficialEvents} now={now} onClose={() => setSelectedOfficialEvents(null)} />}
     </section>
   );
@@ -422,13 +477,6 @@ function CalendarExport({ today }: { today: CalendarDate }) {
     start: today,
     endExclusive: addDays(today, 1),
   };
-  const housingEvent: CalendarEvent = {
-    fileName: `housing-${housing.phase}-${formatDateKey(housing.phaseStart)}`,
-    title: `FF14 ハウジング：${housing.phaseLabel}`,
-    description: `ハウジング土地抽選の${housing.phaseLabel}です。${housing.rangeLabel}`,
-    start: housing.phaseStart,
-    endExclusive: addDays(housing.phaseEnd, 1),
-  };
   const officialEvents = getUpcomingOfficialEvents(today);
 
   return (
@@ -450,10 +498,7 @@ function CalendarExport({ today }: { today: CalendarDate }) {
         <div className="export-event-group housing-export-group">
           <strong>現在のハウジング期間</strong>
           <span>{housing.phaseLabel}・{housing.rangeLabel}</span>
-          <div className="export-event-buttons">
-            <button className="calendar-add-button housing-add-button" type="button" onClick={() => downloadCalendarEvent(housingEvent)}><Icon name="calendar" />.icsで追加</button>
-            <a className="calendar-add-button google-calendar-button" href={getGoogleCalendarUrl(housingEvent)} target="_blank" rel="noreferrer">Googleカレンダーに追加<Icon name="external" /></a>
-          </div>
+          <HousingCalendarActions housing={housing} />
         </div>
       </div>
       <div className="official-schedule-list">

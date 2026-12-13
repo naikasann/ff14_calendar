@@ -39,9 +39,14 @@ export function UpcomingHighlights({ today, now, onSelect }: CalendarProps) {
   );
 }
 
-type WeekProps = CalendarProps & { dates: CalendarDate[]; month: number; filter: CalendarFilter };
+type WeekProps = CalendarProps & {
+  dates: CalendarDate[];
+  month: number;
+  filter: CalendarFilter;
+  onSelectHousing: (housing: ReturnType<typeof getHousingCycle>) => void;
+};
 
-export function CalendarWeek({ dates, month, filter, today, now, onSelect }: WeekProps) {
+export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSelectHousing }: WeekProps) {
   const show = (category: CalendarFilter) => filter === "all" || filter === category;
   const days = dates.map(date => ({
     date, key: formatDateKey(date), map: getFrontlineForDate(date),
@@ -79,12 +84,15 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect }: Wee
             const span = Math.min(7 - i, housing.phaseLength - housing.phaseDay + 1);
             const label = housing.phase === "entry" ? "応募" : "結果発表";
             return (
-              <div key={key} className={`track housing ${housing.phase}`} style={{ gridColumn: `${i + 1} / span ${span}` }}
-                title={`ハウジング ${label}　${housing.rangeLabel}`}>
+              <button key={key} type="button" className={`track housing ${housing.phase}`}
+                style={{ gridColumn: `${i + 1} / span ${span}` }}
+                onClick={() => onSelectHousing(housing)} aria-haspopup="dialog"
+                aria-label={`ハウジング ${housing.phaseLabel}（${housing.rangeLabel}）をカレンダーに追加`}
+                title={`${housing.rangeLabel}　カレンダーに追加`}>
                 <span className="track-text">
                   <span className="housing-prefix">ハウジング </span>{label === "応募" ? label : <>結果<span className="housing-suffix">発表</span></>}
                 </span>
-              </div>
+              </button>
             );
           })}
         </div>
