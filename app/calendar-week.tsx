@@ -58,7 +58,7 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect }: Wee
           const contents = (
             <>
               <span className="day-number" aria-current={current ? "date" : undefined}>{date.day}</span>
-              {show("frontline") && <span className="map-name" title={map.name}>
+              {show("frontline") && <span className="map-name" data-frontline={map.id} title={map.name}>
                 <span className="wide-name">{map.shortName}</span>
                 <span className="compact-name">{map.id === "worqor" ? "ウォコ" : map.shortName}</span>
               </span>}

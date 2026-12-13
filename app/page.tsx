@@ -215,11 +215,11 @@ function TodayPanel({ today, now }: { today: CalendarDate; now: number | null })
         <div className="live-pill"><span />自動更新</div>
       </div>
       <div className="overview-grid">
-        <article className="summary-item">
+        <article className="summary-item" data-frontline={frontline.id}>
           <h2><Icon name="sword" />フロントライン</h2>
           <strong>{frontline.subtitle}</strong>
           <p>{frontline.name}</p>
-          <small>次は 0:00 {nextFrontline.shortName}</small>
+          <small>次は 0:00 <span data-frontline={nextFrontline.id}>{nextFrontline.shortName}</span></small>
         </article>
         <article className="summary-item">
           <h2><Icon name="home" />ハウジング抽選</h2>
@@ -393,7 +393,7 @@ function ScheduleGuides({ today }: { today: CalendarDate }) {
         </div>
         <div className="next-schedule">
           <strong>次回予定</strong>
-          <ul>{upcomingFrontlines.map(({ date, schedule }) => <li key={formatDateKey(date)}><span>{date.month}/{date.day}</span>{schedule.name}（{schedule.subtitle}）</li>)}</ul>
+          <ul>{upcomingFrontlines.map(({ date, schedule }) => <li key={formatDateKey(date)} data-frontline={schedule.id}><span>{date.month}/{date.day}</span>{schedule.name}（{schedule.subtitle}）</li>)}</ul>
         </div>
       </article>
 
@@ -441,7 +441,7 @@ function CalendarExport({ today }: { today: CalendarDate }) {
       <div className="export-actions">
         <div className="export-event-group">
           <strong>本日のフロントライン</strong>
-          <span>{frontline.name}（{frontline.subtitle}）</span>
+          <span data-frontline={frontline.id}>{frontline.name}（{frontline.subtitle}）</span>
           <div className="export-event-buttons">
             <button className="calendar-add-button" type="button" onClick={() => downloadCalendarEvent(frontlineEvent)}><Icon name="calendar" />.icsで追加</button>
             <a className="calendar-add-button google-calendar-button" href={getGoogleCalendarUrl(frontlineEvent)} target="_blank" rel="noreferrer">Googleカレンダーに追加<Icon name="external" /></a>

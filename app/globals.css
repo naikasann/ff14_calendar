@@ -171,8 +171,21 @@ button.week-day { cursor: pointer; }
 button.week-day:hover, button.week-day:focus-visible { background: #303740; outline-offset: -2px; }
 .day-number { display: grid; place-items: center; min-width: 29px; height: 29px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .current .day-number { background: #b0e7d3; color: #122720; border-radius: 50%; }
-.map-name { font-size: 13px; color: #d4dae2; }
-.outside .day-number, .outside .map-name { color: #939eae; }
+/* Keep the same map accents across the summary, calendar and upcoming dates. */
+[data-frontline="seal"] { --map-color: #80deda; }
+[data-frontline="shatter"] { --map-color: #99c6ff; }
+[data-frontline="onsal"] { --map-color: #dcb1f4; }
+[data-frontline="worqor"] { --map-color: #ffbe83; }
+[data-frontline="secure"] { --map-color: #addc91; }
+.summary-item[data-frontline] svg, .summary-item[data-frontline] strong,
+.summary-item small [data-frontline], .map-name, .next-schedule li[data-frontline],
+.export-event-group > span[data-frontline] { color: var(--map-color); }
+.map-name { font-size: 13px; font-weight: 500; }
+@media (min-width: 961px) {
+  .map-name::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 6px; vertical-align: .2em; border-radius: 50%; background: currentColor; }
+}
+.outside .day-number { color: #939eae; }
+.outside .map-name { color: color-mix(in srgb, var(--map-color) 52%, #939eae); }
 .outside.current .day-number { color: #122720; }
 .compact-name, .short-title { display: none; }
 .week-tracks { grid-auto-flow: row dense; row-gap: 3px; margin-top: 3px; }
