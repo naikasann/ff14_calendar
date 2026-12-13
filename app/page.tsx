@@ -1,14 +1,13 @@
 "use client";
 
+import { CalendarWeek, UpcomingHighlights, type CalendarFilter } from "./calendar-week";
 import { useEffect, useMemo, useState } from "react";
-import { getCalendarBoundaryLabel, getFeaturedCalendarEvents, getOfficialEventLastDate, getOfficialEventStatus } from "./official-event-status";
+import { getOfficialEventLastDate, getOfficialEventStatus } from "./official-event-status";
 
 import {
   OFFICIAL_EVENTS_UPDATED_AT,
   getCurrentPvpSeriesEvent,
-  getOfficialEventsForDate,
   getOfficialEventTypeLabel,
-  summarizeOfficialEvents,
   getUpcomingOfficialEvents,
   type OfficialEvent,
 } from "./official-events";
@@ -30,7 +29,7 @@ import {
   type CalendarDate,
 } from "./schedule";
 
-type CalendarFilter = "all" | "frontline" | "housing" | "official";
+
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
 type CalendarEvent = {
@@ -139,13 +138,14 @@ function getGoogleCalendarUrl(event: CalendarEvent): string {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-function Icon({ name }: { name: "left" | "right" | "external" | "calendar" | "home" | "sword" }) {
+function Icon({ name }: { name: "left" | "right" | "external" | "calendar" | "home" | "sword" | "crystal" }) {
   const paths = {
     left: <path d="m15 18-6-6 6-6" />,
     right: <path d="m9 18 6-6-6-6" />,
     external: <><path d="M15 4h5v5M14 10l6-6M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" /></>,
     calendar: <path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" />,
     home: <path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6" />,
+    crystal: <path d="M12 2 4 12l8 10 8-10-8-10Zm0 0-3 10 3 10 3-10-3-10ZM4 12h16" />,
     sword: <path d="m14 5 5-2-2 5-9 9-3 1 1-3 8-10ZM13 9l5 5M16 12l-7 7M7 17l-2 2" />,
   };
   return <svg aria-hidden="true" viewBox="0 0 24 24">{paths[name]}</svg>;
@@ -184,7 +184,7 @@ function CrystallineConflictRotation() {
   }, []);
 
   if (currentTime === null) {
-    return <article className="cc-rotation-card cc-loading" aria-label="クリスタルコンフリクトのマップを計算中">マップ情報を計算中…</article>;
+    return <article className="summary-item cc-loading" aria-label="クリスタルコンフリクトのマップを計算中">マップ情報を計算中…</article>;
   }
 
   const now = new Date(currentTime);
@@ -192,136 +192,74 @@ function CrystallineConflictRotation() {
   const [current, next] = schedule;
 
   return (
-    <article className="cc-rotation-card">
-      <div className="cc-current">
-        <div className="cc-card-heading">
-          <div><p className="eyebrow">クリスタルコンフリクト</p><h2>クリコン マップローテーション</h2></div>
-          <span className="calculated-chip">計算値・JST</span>
-        </div>
-        <p className="cc-now-label">現在のマップ</p>
-        <strong className="cc-map-name">{current.map.name}</strong>
-        <div className="cc-countdown"><span>切り替えまで</span><strong>{formatCcRemaining(now, current.endsAt)}</strong></div>
-        <p className="cc-next-map">次は <strong>{next.map.name}</strong>（{JST_TIME_FORMATTER.format(next.startsAt)}〜）</p>
-      </div>
-      <div className="cc-timeline" aria-label="今後7時間のマップ予定">
-        <div className="cc-timeline-heading"><strong>今後7時間</strong><span>60分ごとに切り替え</span></div>
-        <ol>
-          {schedule.map((slot, index) => (
-            <li className={index === 0 ? "active" : ""} key={`${slot.startsAt.toISOString()}-${slot.map.id}`}>
-              <time>{JST_TIME_FORMATTER.format(slot.startsAt)}</time>
-              <span>{slot.map.shortName}</span>
-              {index === 0 && <small>現在</small>}
-            </li>
-          ))}
-        </ol>
-      </div>
-      <p className="cc-calculation-note">※ 公式の順番と60分周期を、確認済みの基準時刻から計算しています。メンテナンス後などはゲーム内のコンテンツファインダーもご確認ください。</p>
+    <article className="summary-item">
+      <h2><Icon name="crystal" />クリスタルコンフリクト</h2>
+      <strong title={current.map.name}>{current.map.shortName}</strong>
+      <p>次は {JST_TIME_FORMATTER.format(next.startsAt)} {next.map.shortName}</p>
+      <small>切り替えまで {formatCcRemaining(now, current.endsAt)}</small>
     </article>
   );
 }
 
-function TodayPanel({ today }: { today: CalendarDate }) {
+function TodayPanel({ today, now }: { today: CalendarDate; now: number | null }) {
   const frontline = getFrontlineForDate(today);
   const nextFrontline = getFrontlineForDate(addDays(today, 1));
   const housing = getHousingCycle(today);
   const pvpSeries = getCurrentPvpSeriesEvent(today);
+  const schedule = now === null ? [] : getCrystallineConflictSchedule(new Date(now));
 
   return (
     <section className="today-section" id="today">
       <div className="section-heading">
-        <div><p className="eyebrow">今日の予定</p><h1>{formatJapaneseDate(today)}</h1></div>
-        <div className="live-pill"><span />日本時間で自動更新</div>
+        <h1>{formatJapaneseDate(today)}の予定</h1>
+        <div className="live-pill"><span />自動更新</div>
       </div>
-
       <div className="overview-grid">
-        <article className={`feature-card frontline-card map-${frontline.id}`}>
-          <div className="card-topline">
-            <span className="icon-box"><Icon name="sword" /></span><span>フロントライン</span><span className="status-chip">本日のルール</span>
-          </div>
-          <div className="feature-content">
-            <div><p className="map-label">{frontline.shortName}</p><h2>{frontline.name}</h2><p className="map-subtitle">{frontline.subtitle}</p></div>
-          </div>
-          <div className="card-footer-row"><span>毎日 0:00 切り替え</span><span>次回：{nextFrontline.shortName}</span></div>
+        <article className="summary-item" data-frontline={frontline.id}>
+          <h2><Icon name="sword" />フロントライン</h2>
+          <strong>{frontline.subtitle}</strong>
+          <p>{frontline.name}</p>
+          <small>次は 0:00 <span data-frontline={nextFrontline.id}>{nextFrontline.shortName}</span></small>
         </article>
-
-        <article className={`feature-card housing-card ${housing.phase}`}>
-          <div className="card-topline">
-            <span className="icon-box"><Icon name="home" /></span><span>ハウジング抽選</span>
-            <span className="status-chip">{housing.phase === "entry" ? "応募受付中" : "結果発表中"}</span>
-          </div>
-          <div className="housing-status">
-            <div><p className="map-label">現在の期間</p><h2>{housing.phaseLabel}</h2><p>{housing.rangeLabel}</p></div>
-          </div>
-          <div className="progress-track" aria-label={`${housing.phaseDay}日目、全${housing.phaseLength}日`}>
-            <span style={{ width: `${(housing.phaseDay / housing.phaseLength) * 100}%` }} />
-          </div>
-          <div className="card-footer-row">
-            <span>{housing.phaseDay}日目 / {housing.phaseLength}日間</span><span>次回：{housing.nextPhaseLabel} {housing.nextPhaseDateLabel}</span>
-          </div>
+        <article className="summary-item">
+          <h2><Icon name="home" />ハウジング抽選</h2>
+          <strong>{housing.phase === "entry" ? "応募受付中" : "結果発表中"}</strong>
+          <p>{housing.phaseEnd.month}/{housing.phaseEnd.day} 23:59まで（{housing.phaseDay}日目 / {housing.phaseLength}日間）</p>
+          <small>次回 {housing.nextPhaseLabel}　{housing.nextPhaseDateLabel}</small>
         </article>
+        <CrystallineConflictRotation />
       </div>
 
-      <CrystallineConflictRotation />
-
-      <article className="season-card">
-        <div className="season-emblem"><span>CC</span><small>{CC_SEASON.number}</small></div>
-        <div className="season-copy"><p className="eyebrow">クリスタルコンフリクト</p><h2>シーズン {CC_SEASON.number} 開催中</h2><p>{CC_SEASON.startedLabel} 開幕・終了日は公式発表待ち</p></div>
-        <div className="season-dc"><span>日本ランクマッチ</span><strong>{CC_SEASON.jpDataCenter}</strong></div>
-        <a className="official-link" href={CC_SEASON.officialUrl} target="_blank" rel="noreferrer">公式発表 <Icon name="external" /></a>
-      </article>
-      {pvpSeries && (
-        <article className="pvp-series-card">
-          <div><p className="eyebrow">PvPシリーズ</p><h2>{pvpSeries.title}</h2><p>シリーズ報酬の進行期間です。クリスタルコンフリクトのランクシーズンとは別の周期です。</p></div>
-          <strong>{formatOfficialEventDate(pvpSeries)}まで</strong>
-          <a className="official-link" href={pvpSeries.url} target="_blank" rel="noreferrer">公式発表 <Icon name="external" /></a>
-        </article>
-      )}
-    </section>
-  );
-}
-
-function CalendarCell({ date, displayMonth, filter, today, now, onSelectOfficialEvents }: {
-  date: CalendarDate;
-  displayMonth: CalendarDate;
-  filter: CalendarFilter;
-  today: CalendarDate;
-  now: number | null;
-  onSelectOfficialEvents: (events: OfficialEvent[]) => void;
-}) {
-  const frontline = getFrontlineForDate(date);
-  const housing = getHousingCycle(date);
-  const officialEvents = getOfficialEventsForDate(date);
-  const featuredEvents = getFeaturedCalendarEvents(officialEvents, formatDateKey(date));
-  const officialSummary = summarizeOfficialEvents(featuredEvents);
-  const boundaryLabel = featuredEvents[0] ? getCalendarBoundaryLabel(featuredEvents[0], formatDateKey(date)) : undefined;
-  const hasMaintenance = officialEvents.some((event) => event.type === "maintenance");
-  const outside = date.month !== displayMonth.month;
-  const current = isSameDate(date, today);
-  const past = formatDateKey(date) < formatDateKey(today);
-  const endingEvents = officialEvents.filter((event) =>
-    getOfficialEventLastDate(event) === formatDateKey(date) && getOfficialEventStatus(event, now) === "終了間近");
-  const showOfficialEvents = (filter === "all" || filter === "official") && officialEvents.length > 0;
-  const showEventCount = showOfficialEvents && (!officialSummary || officialEvents.length > officialSummary.combinedCount);
-  const officialEntry = showOfficialEvents && officialSummary ? (
-      <button className={`event-pill official-event ${officialSummary.type}`} type="button" title={officialEvents.map((event) => event.title).join(" / ")} onClick={() => onSelectOfficialEvents(officialEvents)} aria-label={`${officialSummary.title}の詳細を開く`}>
-        <span>{boundaryLabel ?? officialSummary.label}</span><strong>{officialSummary.title}</strong>
-      </button>
-  ) : null;
-
-  return (
-    <div className={`calendar-cell${outside ? " outside" : ""}${current ? " current" : ""}${past ? " past" : ""}`}>
-      <div className="date-line"><span>{date.day}</span>{current && <small>今日</small>}</div>
-      {hasMaintenance && officialEntry}
-      {(filter === "all" || filter === "frontline") && <div className={`event-pill frontline-event map-${frontline.id}`}><span className="event-dot" /><strong>{frontline.shortName}</strong></div>}
-      {(filter === "all" || filter === "housing") && <div className={`event-pill housing-event ${housing.phase}`}><strong><span className="housing-category">ハウジング</span><span className="housing-phase">{housing.phase === "entry" ? "応募" : "抽選結果"}</span></strong></div>}
-      {!hasMaintenance && officialEntry}
-      {showOfficialEvents && (showEventCount || endingEvents.length > 0) && (
-        <div className="calendar-cell-footer">
-          {endingEvents.length > 0 && <button type="button" className="ending-marker" title={endingEvents.map((event) => event.title).join(" / ")} onClick={() => onSelectOfficialEvents(endingEvents)} aria-label={`終了間近の予定: ${endingEvents.map((event) => event.title).join("、")}`}>終了間近</button>}
-          {showEventCount && <button type="button" className="period-events-button" title={officialEvents.map((event) => event.title).join(" / ")} onClick={() => onSelectOfficialEvents(officialEvents)} aria-label={`この日の公式予定${officialEvents.length}件を確認`}>{officialSummary ? `全${officialEvents.length}件を見る` : `期間中 ${officialEvents.length}件`}</button>}
+      <details className="pvp-details">
+        <summary>クリコンの時間割・シーズン {CC_SEASON.number} 情報{pvpSeries && "・PvPシリーズ"}</summary>
+        <div className="cc-timeline" aria-label="今後7時間のマップ予定">
+          <div className="cc-timeline-heading"><strong>今後7時間</strong><span>60分ごとに切り替え</span></div>
+          <ol>
+            {schedule.map((slot, index) => (
+              <li className={index === 0 ? "active" : ""} key={`${slot.startsAt.toISOString()}-${slot.map.id}`}>
+                <time>{JST_TIME_FORMATTER.format(slot.startsAt)}</time>
+                <span>{slot.map.shortName}</span>
+                {index === 0 && <small>現在</small>}
+              </li>
+            ))}
+          </ol>
         </div>
-      )}
-    </div>
+        <p className="cc-calculation-note">※ 公式の順番と60分周期を、確認済みの基準時刻から計算しています。メンテナンス後などはゲーム内のコンテンツファインダーもご確認ください。</p>
+        <article className="season-card">
+          <div className="season-emblem"><span>CC</span><small>{CC_SEASON.number}</small></div>
+          <div className="season-copy"><p className="eyebrow">クリスタルコンフリクト</p><h2>シーズン {CC_SEASON.number} 開催中</h2><p>{CC_SEASON.startedLabel} 開幕・終了日は公式発表待ち</p></div>
+          <div className="season-dc"><span>日本ランクマッチ</span><strong>{CC_SEASON.jpDataCenter}</strong></div>
+          <a className="official-link" href={CC_SEASON.officialUrl} target="_blank" rel="noreferrer">公式発表 <Icon name="external" /></a>
+        </article>
+        {pvpSeries && (
+          <article className="pvp-series-card">
+            <div><p className="eyebrow">PvPシリーズ</p><h2>{pvpSeries.title}</h2><p>シリーズ報酬の進行期間です。クリスタルコンフリクトのランクシーズンとは別の周期です。</p></div>
+            <strong>{formatOfficialEventDate(pvpSeries)}まで</strong>
+            <a className="official-link" href={pvpSeries.url} target="_blank" rel="noreferrer">公式発表 <Icon name="external" /></a>
+          </article>
+        )}
+      </details>
+    </section>
   );
 }
 
@@ -339,12 +277,12 @@ function OfficialEventModal({ events, now, onClose }: { events: OfficialEvent[];
     };
   }, [onClose]);
 
-  const dateLabel = formatOfficialEventDate(events[0]);
+  const dateLabel = events.length === 1 ? formatOfficialEventDate(events[0]) : null;
   return (
     <div className="event-modal-backdrop" onMouseDown={onClose} role="presentation">
       <section className="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" onMouseDown={(event) => event.stopPropagation()}>
         <div className="event-modal-heading">
-          <div><p className="eyebrow">公式予定の詳細</p><h2 id="event-modal-title">{events.length > 1 ? "この日の公式予定" : events[0].title}</h2><p>{dateLabel}</p></div>
+          <div><p className="eyebrow">公式予定の詳細</p><h2 id="event-modal-title">{events.length > 1 ? "この日の公式予定" : events[0].title}</h2>{dateLabel && <p>{dateLabel}</p>}</div>
           <button type="button" className="event-modal-close" onClick={onClose} autoFocus aria-label="詳細を閉じる">×</button>
         </div>
         <div className="event-modal-list">
@@ -386,29 +324,31 @@ function MonthCalendar({ today, now }: { today: CalendarDate; now: number | null
 
   return (
     <section className="calendar-section" id="calendar">
+      <UpcomingHighlights today={today} now={now} onSelect={setSelectedOfficialEvents} />
       <div className="calendar-toolbar">
-        <div><p className="eyebrow">月間カレンダー</p><h2><Icon name="calendar" /> {getMonthTitle(month)}</h2></div>
+        <h2 aria-live="polite">{getMonthTitle(month)}</h2>
         <div className="calendar-controls">
           <button type="button" className="month-button" onClick={() => moveMonth(-1)} aria-label="前の月"><Icon name="left" /></button>
           <button type="button" className="today-button" onClick={() => setMonth({ year: today.year, month: today.month, day: 1 })}>今月</button>
           <button type="button" className="month-button" onClick={() => moveMonth(1)} aria-label="次の月"><Icon name="right" /></button>
         </div>
+        <div className="filter-row" role="group" aria-label="カレンダーの表示内容">
+          {([["all", "すべて"], ["frontline", "フロントライン"], ["housing", "ハウジング"], ["official", "公式予定"]] as const).map(([value, label]) => (
+            <button key={value} type="button" className={filter === value ? "active" : ""} onClick={() => setFilter(value)} aria-pressed={filter === value}>{label}</button>
+          ))}
+        </div>
       </div>
-
-      <div className="filter-row" role="group" aria-label="カレンダーの表示内容">
-        {([["all", "すべて"], ["frontline", "フロントライン"], ["housing", "ハウジング"], ["official", "公式予定"]] as const).map(([value, label]) => (
-          <button key={value} type="button" className={filter === value ? "active" : ""} onClick={() => setFilter(value)} aria-pressed={filter === value}>{label}</button>
-        ))}
-      </div>
-      <div className="calendar-legend" aria-label="予定の色分け"><span className="maintenance">メンテ</span><span className="event">イベント</span><span className="broadcast">放送</span><span className="campaign">企画</span></div>
 
       <div className="calendar-shell">
         <div className="weekday-row">{WEEKDAYS.map((day, index) => <div key={day} className={index === 0 ? "sunday" : index === 6 ? "saturday" : ""}>{day}</div>)}</div>
         <div className="calendar-grid">
-          {days.map((date) => <CalendarCell key={formatDateKey(date)} date={date} displayMonth={month} filter={filter} today={today} now={now} onSelectOfficialEvents={setSelectedOfficialEvents} />)}
+          {Array.from({ length: days.length / 7 }, (_, index) => (
+            <CalendarWeek key={formatDateKey(days[index * 7])} dates={days.slice(index * 7, index * 7 + 7)}
+              month={month.month} filter={filter} today={today} now={now} onSelect={setSelectedOfficialEvents} />
+          ))}
         </div>
       </div>
-      <p className="calendar-note">※ 公式予定をクリックすると、概要と公式ページへのリンクを確認できます。フロントラインは8日周期、ハウジングは5日＋4日の抽選周期をもとに算出しています。</p>
+      <p className="calendar-note">日付でその日の公式予定、予定の帯で各イベントの詳細を確認できます。フロントラインは8日周期、ハウジングは5日＋4日の抽選周期をもとに算出しています。</p>
       {selectedOfficialEvents && <OfficialEventModal events={selectedOfficialEvents} now={now} onClose={() => setSelectedOfficialEvents(null)} />}
     </section>
   );
@@ -453,7 +393,7 @@ function ScheduleGuides({ today }: { today: CalendarDate }) {
         </div>
         <div className="next-schedule">
           <strong>次回予定</strong>
-          <ul>{upcomingFrontlines.map(({ date, schedule }) => <li key={formatDateKey(date)}><span>{date.month}/{date.day}</span>{schedule.name}（{schedule.subtitle}）</li>)}</ul>
+          <ul>{upcomingFrontlines.map(({ date, schedule }) => <li key={formatDateKey(date)} data-frontline={schedule.id}><span>{date.month}/{date.day}</span>{schedule.name}（{schedule.subtitle}）</li>)}</ul>
         </div>
       </article>
 
@@ -501,7 +441,7 @@ function CalendarExport({ today }: { today: CalendarDate }) {
       <div className="export-actions">
         <div className="export-event-group">
           <strong>本日のフロントライン</strong>
-          <span>{frontline.name}（{frontline.subtitle}）</span>
+          <span data-frontline={frontline.id}>{frontline.name}（{frontline.subtitle}）</span>
           <div className="export-event-buttons">
             <button className="calendar-add-button" type="button" onClick={() => downloadCalendarEvent(frontlineEvent)}><Icon name="calendar" />.icsで追加</button>
             <a className="calendar-add-button google-calendar-button" href={getGoogleCalendarUrl(frontlineEvent)} target="_blank" rel="noreferrer">Googleカレンダーに追加<Icon name="external" /></a>
@@ -518,7 +458,7 @@ function CalendarExport({ today }: { today: CalendarDate }) {
       </div>
       <div className="official-schedule-list">
         <div className="official-schedule-heading">
-          <div><p className="eyebrow">公式予定</p><h3>パッチ・PvP・メンテナンス予定</h3></div>
+          <div><p className="eyebrow">公式予定</p><h3>開催中・今後の公式予定</h3></div>
           <small>最終確認：{formatUpdatedAt(OFFICIAL_EVENTS_UPDATED_AT)} JST</small>
         </div>
         {officialEvents.length > 0 ? officialEvents.map((event) => {
@@ -554,7 +494,7 @@ export default function Home() {
   return (
     <main id="top">
       <div className="page-shell">
-        <Header /><TodayPanel today={today} /><MonthCalendar today={today} now={now} /><CalendarExport today={today} /><Sources /><ScheduleGuides today={today} />
+        <Header /><TodayPanel today={today} now={now} /><MonthCalendar today={today} now={now} /><CalendarExport today={today} /><Sources /><ScheduleGuides today={today} />
         <footer><span>エオルゼア予定表</span><p>FINAL FANTASY XIV 非公式ファンサイト</p><small>© SQUARE ENIX / 記載されている会社名・製品名は各社の商標または登録商標です。</small></footer>
       </div>
     </main>
