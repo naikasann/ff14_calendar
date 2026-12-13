@@ -1,14 +1,7 @@
 name: Update FF14 official events
 
 on:
-  push:
-    paths:
-      - ".github/workflows/update-official-events.yml"
-      - "scripts/update-official-events.mjs"
-      - "scripts/update-official-events.test.mjs"
-      - "public/data/curated-official-events.json"
-  schedule:
-    - cron: "17 */3 * * *"
+  # Weekly review updates both JSON files. Never refetch on push or on a timer.
   workflow_dispatch:
 
 permissions:
