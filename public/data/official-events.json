@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T09:03:23.016Z",
+  "generatedAt": "2026-12-15T09:04:25.812Z",
   "events": [
     {
       "id": "campaign-7e1c4366a70f",
@@ -12,16 +12,6 @@
       "description": "製品版を登録済みで、全サービスアカウントに利用日数がなく、未契約期間が連続150日以上の方が対象。ランチャーへのログインから最大30日間無料で遊べます。キャンペーン終了は1月14日23:59頃です。"
     },
     {
-      "id": "campaign-d7e2ea535f5f",
-      "type": "campaign",
-      "title": "でぶ黒チョコボ Xフォロー＆RPキャンペーン 第2弾",
-      "start": "2026-12-01",
-      "end": "2026-12-15",
-      "allDay": true,
-      "description": "公式Xをフォローし対象ポストをリポストすると、抽選で140名にマウント「でぶ黒チョコボ」をプレゼント。公開アカウントが必要で引用リポストは対象外。応募は12月14日23:59頃まで、開始時刻は未公表です。",
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/d7e2ea535f5f4064952bcd93d0e284de48d2c20b"
-    },
-    {
       "id": "event-479290132698",
       "type": "event",
       "title": "モグモグ★コレクション ～天文に至る路 Part2～",
@@ -30,6 +20,16 @@
       "allDay": false,
       "description": "対象コンテンツやチャレンジで希少トームストーンを集め、マウントなどと交換するイベント。ウォロン・ホルンには交換手形10個と天文2章100個が必要。Part1の手形も使え、Part2では天文2章30個で手形1個と交換できます。",
       "url": "https://jp.finalfantasyxiv.com/lodestone/special/mogmog-collection/202612/v261tbo7cq"
+    },
+    {
+      "id": "campaign-3714e7cc9f2c",
+      "type": "campaign",
+      "title": "筋斗雲 Xフォロー＆RPキャンペーン 第3弾",
+      "start": "2026-12-15",
+      "end": "2026-12-29",
+      "allDay": true,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/3714e7cc9f2cef3b12f90e2239882924a45148be",
+      "description": "「白銀のワンダラー」への冒険準備キャンペーンを記念した第3弾。FFXIV公式Xをフォローし、対象ポストをリポストすると、抽選で140名にマウント「筋斗雲」が当たります。応募は12月28日23:59頃までです。"
     },
     {
       "id": "event-6b6cd310cc96",
@@ -60,6 +60,16 @@
       "allDay": false,
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/eaed09e82cbe3b287028b239b540eafde44352e7",
       "description": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。"
+    },
+    {
+      "id": "event-8bea9d3f78ca",
+      "type": "event",
+      "title": "秋葉原でアルファとグリーティング（整理券抽選）",
+      "start": "2026-12-26",
+      "end": "2026-12-28",
+      "allDay": true,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/8bea9d3f78ca63ba1c624279300430e1f03cfbc4",
+      "description": "EXBAR TOKYO plus秋葉原でアルファに会えるイベント。両日とも11時・13時・15時開始で、終了時刻は未公表です。各回45分前から整列し、30分前から整理券を抽選。各回最大20組、1組4名までです。"
     }
   ]
 }

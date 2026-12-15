@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-11T09:03:11.490507+00:00",
+  "reviewedAt": "2026-12-15T09:04:25.812Z",
   "eventOverrides": {
     "campaign-08eed83e8433": {
       "type": "campaign",
@@ -312,6 +312,22 @@
       "end": "2026-12-31T23:59:00+09:00",
       "allDay": false,
       "url": "https://jp.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td"
+    },
+    "campaign-3714e7cc9f2c": {
+      "type": "campaign",
+      "title": "筋斗雲 Xフォロー＆RPキャンペーン 第3弾",
+      "start": "2026-12-15",
+      "end": "2026-12-29",
+      "allDay": true,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/3714e7cc9f2cef3b12f90e2239882924a45148be"
+    },
+    "event-8bea9d3f78ca": {
+      "type": "event",
+      "title": "秋葉原でアルファとグリーティング（整理券抽選）",
+      "start": "2026-12-26",
+      "end": "2026-12-28",
+      "allDay": true,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/8bea9d3f78ca63ba1c624279300430e1f03cfbc4"
     }
   },
   "summaryOverrides": {
@@ -361,7 +377,9 @@
     "campaign-d7e2ea535f5f": "公式Xをフォローし対象ポストをリポストすると、抽選で140名にマウント「でぶ黒チョコボ」をプレゼント。公開アカウントが必要で引用リポストは対象外。応募は12月14日23:59頃まで、開始時刻は未公表です。",
     "event-eaed09e82cbe-19": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。",
     "event-eaed09e82cbe-20": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。",
-    "event-6b6cd310cc96": "レベル15から参加できる冬のシーズナルイベント。ミィ・ケット野外音楽堂のアム・ガランジからクエストを受注し、マウントや庭具、調度品を入手できます。クエストの受注・進行は開催期間中のみ。開始・終了は頃表記です。"
+    "event-6b6cd310cc96": "レベル15から参加できる冬のシーズナルイベント。ミィ・ケット野外音楽堂のアム・ガランジからクエストを受注し、マウントや庭具、調度品を入手できます。クエストの受注・進行は開催期間中のみ。開始・終了は頃表記です。",
+    "campaign-3714e7cc9f2c": "「白銀のワンダラー」への冒険準備キャンペーンを記念した第3弾。FFXIV公式Xをフォローし、対象ポストをリポストすると、抽選で140名にマウント「筋斗雲」が当たります。応募は12月28日23:59頃までです。",
+    "event-8bea9d3f78ca": "EXBAR TOKYO plus秋葉原でアルファに会えるイベント。両日とも11時・13時・15時開始で、終了時刻は未公表です。各回45分前から整列し、30分前から整理券を抽選。各回最大20組、1組4名までです。"
   },
   "excludedIds": [
     "maintenance-2026-09-08T15:00",
@@ -486,7 +504,10 @@
     "maintenance-2026-12-07T19:00",
     "event-67d84264c508",
     "season-67d84264c508",
-    "event-c030a3f099fc"
+    "event-c030a3f099fc",
+    "campaign-d7e2ea535f5f",
+    "campaign-8bea9d3f78ca",
+    "event-b402f58fcf09"
   ],
   "extraEvents": [],
   "reviewNotes": {
@@ -789,6 +810,27 @@
         "event-eaed09e82cbe-20"
       ],
       "policy": "星芒祭を公式特設ページで確認し、単日枠を12月17日17:00頃～31日23:59頃へ修正。X第3弾は詳細後日のため日程予告のみとして除外継続。物販・再販売・既存のカフェ除外も継続。"
+    },
+    "2026-12-15": {
+      "added": [
+        "campaign-3714e7cc9f2c",
+        "event-8bea9d3f78ca"
+      ],
+      "removedEnded": [
+        "campaign-d7e2ea535f5f"
+      ],
+      "excludedArticles": [
+        {
+          "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/b402f58fcf09017f6eb4d8f74a4701cef44be9f6",
+          "reason": "公式画集第2弾の販売と購入特典。"
+        },
+        {
+          "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/8bea9d3f78ca63ba1c624279300430e1f03cfbc4",
+          "reason": "物販・購入特典を除き、12月26・27日のグリーティングのみ掲載。"
+        }
+      ],
+      "maintenance": "コンパニオンアプリとストア／モグステーションのみ新着。ゲームメンテナンスの追加なし。",
+      "policy": "終日予定の終了日は翌日排他。X第3弾は公式一覧に記載された応募期間・方法・賞品を採用。詳細取得失敗のため追加条件は未確認。秋葉原は両日の各回開始時刻と整列・抽選時刻を概要に記載し、終了時刻は推定しない。"
     }
   }
 }
