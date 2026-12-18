@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-15T09:04:25.812Z",
+  "reviewedAt": "2026-12-18T09:00:08.777Z",
   "eventOverrides": {
     "campaign-08eed83e8433": {
       "type": "campaign",
@@ -328,6 +328,14 @@
       "end": "2026-12-28",
       "allDay": true,
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/8bea9d3f78ca63ba1c624279300430e1f03cfbc4"
+    },
+    "campaign-a41dba9e52ca": {
+      "type": "campaign",
+      "title": "ベンチマークでキャラメイク！ スクリーンショットキャンペーン",
+      "start": "2026-12-18",
+      "end": "2027-01-12",
+      "allDay": true,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/a41dba9e52ca6b7a79de35050d4a396cb08bfc11"
     }
   },
   "summaryOverrides": {
@@ -379,7 +387,8 @@
     "event-eaed09e82cbe-20": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。",
     "event-6b6cd310cc96": "レベル15から参加できる冬のシーズナルイベント。ミィ・ケット野外音楽堂のアム・ガランジからクエストを受注し、マウントや庭具、調度品を入手できます。クエストの受注・進行は開催期間中のみ。開始・終了は頃表記です。",
     "campaign-3714e7cc9f2c": "「白銀のワンダラー」への冒険準備キャンペーンを記念した第3弾。FFXIV公式Xをフォローし、対象ポストをリポストすると、抽選で140名にマウント「筋斗雲」が当たります。応募は12月28日23:59頃までです。",
-    "event-8bea9d3f78ca": "EXBAR TOKYO plus秋葉原でアルファに会えるイベント。両日とも11時・13時・15時開始で、終了時刻は未公表です。各回45分前から整列し、30分前から整理券を抽選。各回最大20組、1組4名までです。"
+    "event-8bea9d3f78ca": "EXBAR TOKYO plus秋葉原でアルファに会えるイベント。両日とも11時・13時・15時開始で、終了時刻は未公表です。各回45分前から整列し、30分前から整理券を抽選。各回最大20組、1組4名までです。",
+    "campaign-a41dba9e52ca": "「白銀のワンダラー」ベンチマークのキャラ作成画面か計測スコアの画像をXまたはBlueskyで公開し、応募ページに投稿URLを登録。抽選で2,500名にゲーム内アイテムが当たります。1月11日23:59締切。3月19日まで公開が必要です。"
   },
   "excludedIds": [
     "maintenance-2026-09-08T15:00",
@@ -507,7 +516,8 @@
     "event-c030a3f099fc",
     "campaign-d7e2ea535f5f",
     "campaign-8bea9d3f78ca",
-    "event-b402f58fcf09"
+    "event-b402f58fcf09",
+    "campaign-9616a7a06366"
   ],
   "extraEvents": [],
   "reviewNotes": {
@@ -831,6 +841,22 @@
       ],
       "maintenance": "コンパニオンアプリとストア／モグステーションのみ新着。ゲームメンテナンスの追加なし。",
       "policy": "終日予定の終了日は翌日排他。X第3弾は公式一覧に記載された応募期間・方法・賞品を採用。詳細取得失敗のため追加条件は未確認。秋葉原は両日の各回開始時刻と整列・抽選時刻を概要に記載し、終了時刻は推定しない。"
+    },
+    "2026-12-18": {
+      "added": [
+        "campaign-a41dba9e52ca"
+      ],
+      "excludedArticles": [
+        {
+          "url": "https://jp.finalfantasyxiv.com/lodestone/news/detail/d5190b89d54b8d9012a4ca0f1dff5efe717ac881",
+          "reason": "コンパニオンアプリのみの緊急メンテナンス。"
+        },
+        {
+          "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/9616a7a06366d9bc77096c776e672f4caa2c4e94",
+          "reason": "12月17日のオプションアイテム販売・セール。"
+        }
+      ],
+      "policy": "応募開始は12月18日で時刻未公表。終日予定の終了日は翌日排他とし、1月11日23:59の締切と3月19日までの公開条件を概要に明記。"
     }
   }
 }

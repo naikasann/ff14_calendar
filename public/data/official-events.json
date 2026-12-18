@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:04:25.812Z",
+  "generatedAt": "2026-12-18T09:00:08.777Z",
   "events": [
     {
       "id": "campaign-7e1c4366a70f",
@@ -40,6 +40,16 @@
       "allDay": false,
       "description": "レベル15から参加できる冬のシーズナルイベント。ミィ・ケット野外音楽堂のアム・ガランジからクエストを受注し、マウントや庭具、調度品を入手できます。クエストの受注・進行は開催期間中のみ。開始・終了は頃表記です。",
       "url": "https://jp.finalfantasyxiv.com/lodestone/special/2026/Starlight_Celebration/bifk4jh2td"
+    },
+    {
+      "id": "campaign-a41dba9e52ca",
+      "type": "campaign",
+      "title": "ベンチマークでキャラメイク！ スクリーンショットキャンペーン",
+      "start": "2026-12-18",
+      "end": "2027-01-12",
+      "allDay": true,
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/a41dba9e52ca6b7a79de35050d4a396cb08bfc11",
+      "description": "「白銀のワンダラー」ベンチマークのキャラ作成画面か計測スコアの画像をXまたはBlueskyで公開し、応募ページに投稿URLを登録。抽選で2,500名にゲーム内アイテムが当たります。1月11日23:59締切。3月19日まで公開が必要です。"
     },
     {
       "id": "event-eaed09e82cbe-19",
