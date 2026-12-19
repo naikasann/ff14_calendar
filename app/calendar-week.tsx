@@ -43,10 +43,20 @@ type WeekProps = CalendarProps & {
   dates: CalendarDate[];
   month: number;
   filter: CalendarFilter;
+  highlight?: OfficialEvent | null;
+  weekControl?: {
+    split: boolean;
+    list: boolean;
+    open: boolean;
+    pinned: boolean;
+    enter: () => void;
+    leave: () => void;
+    toggle: () => void;
+  };
   onSelectHousing: (housing: ReturnType<typeof getHousingCycle>) => void;
 };
 
-export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSelectHousing }: WeekProps) {
+export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSelectHousing, weekControl, highlight }: WeekProps) {
   const show = (category: CalendarFilter) => filter === "all" || filter === category;
   const todayIndex = now === null ? -1 : dates.findIndex(date => isSameDate(date, today));
   const days = dates.map(date => ({
@@ -56,8 +66,16 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSel
   }));
   // Clip each continuous period to this week, including dates outside the displayed month.
   const events = [...new Set(days.flatMap(day => day.events))].sort(compareOfficialEventsForCalendar);
+  const fixed = (e: OfficialEvent) => e.type === "maintenance" || e.type === "patch";
+  const count = weekControl?.list ? events.length : events.filter(e => !fixed(e)).length;
+  const range = `${dates[0].month}/${dates[0].day}〜${dates[6].month}/${dates[6].day}`;
+  const action = weekControl?.pinned ? (weekControl.split ? "固定解除" : "閉じる")
+    : weekControl?.open ? "この週を固定" : "表示";
+  const visible = weekControl && (weekControl.list || !weekControl.open) ? events.filter(fixed) : events;
   return (
-    <div className="calendar-week">
+    <div className={`calendar-week${weekControl?.open ? " expanded" : ""}`}
+      onPointerMove={e => { if (e.pointerType === "mouse") weekControl?.enter(); }}
+      onPointerLeave={weekControl?.leave}>
       <div className="week-days">
         {days.map(({ date, key, events, map }, index) => {
           const current = index === todayIndex;
@@ -72,11 +90,11 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSel
               </span>}
             </>
           );
-          const className = `week-day${date.month !== month ? " outside" : ""}${current ? " current" : ""}`;
+          const className = `week-day${date.month !== month ? " outside" : ""}${current ? " current" : ""}${highlight && events.includes(highlight) ? " in-range" : ""}`;
           const label = `${current ? "今日、" : ""}${date.month}月${date.day}日${show("frontline") ? " " + map.name : ""}`;
           return events.length ? (
             <button key={key} type="button" className={className} onClick={() => onSelect(events)}
-              aria-label={`${label}の公式予定${events.length}件を確認`} title={events.map(e => e.title).join(" / ")}>{contents}</button>
+              aria-label={`${label}の公式予定${events.length}件を確認`}>{contents}</button>
           ) : <div key={key} className={className}>{contents}</div>;
         })}
       </div>
@@ -100,9 +118,18 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSel
           })}
         </div>
       )}
-      {events.length > 0 && (
+      {weekControl && (count > 0 || weekControl.list) && (
+        <button className="week-toggle" type="button" aria-expanded={weekControl.open}
+          aria-label={`${range}の公式予定${count}件を${action}`}
+          onClick={weekControl.toggle}>
+          <span className="chevron" aria-hidden="true" />公式予定 {count}件
+          <span className="range">{range}</span>
+          <span className="action">{action}</span>
+        </button>
+      )}
+      {visible.length > 0 && (
         <div className="week-tracks">
-          {events.map(event => {
+          {visible.map(event => {
             const start = days.findIndex(day => day.events.includes(event));
             const end = days.findLastIndex(day => day.events.includes(event));
             const ending = getOfficialEventLastDate(event) === days[end].key && getOfficialEventStatus(event, now) === "終了間近";

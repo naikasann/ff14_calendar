@@ -1,7 +1,8 @@
 "use client";
 
+import { WeekAgenda } from "./week-agenda";
 import { CalendarWeek, UpcomingHighlights, type CalendarFilter } from "./calendar-week";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { getOfficialEventLastDate, getOfficialEventStatus } from "./official-event-status";
 
 import {
@@ -30,6 +31,8 @@ import {
 } from "./schedule";
 
 
+const WEEK_HOVER_MS = 220;
+const WEEK_MODES = [["list", "週別リスト"], ["inline", "週を展開"], ["full", "全週を展開"]] as const;
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
 type CalendarEvent = {
@@ -368,10 +371,64 @@ function MonthCalendar({ today, now }: { today: CalendarDate; now: number | null
   const [filter, setFilter] = useState<CalendarFilter>("all");
   const [selectedHousing, setSelectedHousing] = useState<HousingPeriod | null>(null);
   const [selectedOfficialEvents, setSelectedOfficialEvents] = useState<OfficialEvent[] | null>(null);
+  const [mode, setMode] = useState<typeof WEEK_MODES[number][0]>("list");
+  const [highlight, setHighlight] = useState<OfficialEvent | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  const list = mode === "list" && filter === "all";
+  const split = list && !narrow;
+  const expandAll = mode === "full";
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 999px)");
+    const change = () => setNarrow(query.matches);
+    change();
+    query.addEventListener("change", change);
+    return () => query.removeEventListener("change", change);
+  }, []);
+  const [hover, setHover] = useState<number | null>(null);
+  const [pin, setPin] = useState<number | null>(null);
+  const pending = useRef<number | undefined>(undefined);
+  const last = useRef<number | null>(null);
+  function leaveWeek() {
+    window.clearTimeout(pending.current);
+    last.current = null;
+  }
+  function clearWeek() {
+    leaveWeek();
+    setHover(null);
+    setPin(null);
+    setHighlight(null);
+  }
+  function enterWeek(index: number) {
+    if ((list && narrow) || pin !== null || last.current === index || selectedOfficialEvents || selectedHousing) return;
+    leaveWeek();
+    last.current = index;
+    pending.current = window.setTimeout(() => { setHighlight(null); setHover(index); }, WEEK_HOVER_MS);
+  }
+  useEffect(() => {
+    clearWeek();
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector('[role="dialog"],dialog[open]')) clearWeek(); };
+    window.addEventListener("keydown", escape);
+    return () => { leaveWeek(); window.removeEventListener("keydown", escape); };
+  }, [month, filter, mode, narrow]);
   useEffect(() => {
     setMonth({ year: today.year, month: today.month, day: 1 });
   }, [today.year, today.month]);
   const days = useMemo(() => getCalendarDays(month), [month]);
+  const todayWeek = Math.floor(days.findIndex(d => isSameDate(d, today)) / 7);
+  const selected = pin ?? hover;
+  const active = selected !== null && selected < days.length / 7 ? selected : (split ? Math.max(0, todayWeek) : null);
+  function toggleWeek(index: number) {
+    leaveWeek();
+    last.current = index;
+    setHighlight(null);
+    setHover(split ? index : null);
+    setPin(pin === index ? null : index);
+  }
+  function agenda(index: number) {
+    return <WeekAgenda key={formatDateKey(days[index * 7])} dates={days.slice(index * 7, index * 7 + 7)} today={today} split={split} pinned={pin === index}
+      onToggle={() => toggleWeek(index)} onHighlight={setHighlight}
+      onSelect={events => { leaveWeek(); setHighlight(null); setSelectedOfficialEvents(events); }} />;
+  }
   const moveMonth = (amount: number) => {
     const next = new Date(Date.UTC(month.year, month.month - 1 + amount, 1));
     setMonth({ year: next.getUTCFullYear(), month: next.getUTCMonth() + 1, day: 1 });
@@ -384,7 +441,7 @@ function MonthCalendar({ today, now }: { today: CalendarDate; now: number | null
         <h2 aria-live="polite">{getMonthTitle(month)}</h2>
         <div className="calendar-controls">
           <button type="button" className="month-button" onClick={() => moveMonth(-1)} aria-label="前の月"><Icon name="left" /></button>
-          <button type="button" className="today-button" onClick={() => setMonth({ year: today.year, month: today.month, day: 1 })}>今月</button>
+          <button type="button" className="today-button" onClick={() => { clearWeek(); setMonth({ year: today.year, month: today.month, day: 1 }); }}>今日へ</button>
           <button type="button" className="month-button" onClick={() => moveMonth(1)} aria-label="次の月"><Icon name="right" /></button>
         </div>
         <div className="filter-row" role="group" aria-label="カレンダーの表示内容">
@@ -394,17 +451,45 @@ function MonthCalendar({ today, now }: { today: CalendarDate; now: number | null
         </div>
       </div>
 
-      <div className="calendar-shell">
-        <div className="weekday-row">{WEEKDAYS.map((day, index) => <div key={day} className={index === 0 ? "sunday" : index === 6 ? "saturday" : ""}>{day}</div>)}</div>
-        <div className="calendar-grid">
-          {Array.from({ length: days.length / 7 }, (_, index) => (
-            <CalendarWeek key={formatDateKey(days[index * 7])} dates={days.slice(index * 7, index * 7 + 7)}
-              month={month.month} filter={filter} today={today} now={now}
-              onSelect={setSelectedOfficialEvents} onSelectHousing={setSelectedHousing} />
+      <div className="week-options">
+        <div className="modes" role="group" aria-label="公式予定の表示方法">
+          {WEEK_MODES.map(([id, text]) => (
+            <button key={id} type="button" aria-pressed={mode === id && filter === "all"}
+              onClick={() => { setFilter("all"); setMode(id); clearWeek(); }}>{text}</button>
           ))}
         </div>
+        {filter === "all" && !expandAll && <div className="week-hint">
+          {split ? <>
+            <span className="hint-mouse">週にマウスを置くと右の一覧が切り替わります。予定にマウスを置くと開催日が分かります。</span>
+            <span className="hint-touch">「公式予定」をタップして右の一覧を切り替え</span>
+          </> : list ? "各週の「公式予定」を押すと一覧が開きます。" : <>
+            <span className="hint-mouse">週にマウスを置くと予定が開き、「公式予定」を押すと固定できます。</span>
+            <span className="hint-touch">「公式予定」をタップして開閉</span>
+          </>}
+        </div>}
       </div>
-      <p className="calendar-note">ハウジングの帯を押すと、応募期間や結果発表期間をカレンダーに追加できます。日付でその日の公式予定、イベントの帯で詳細を確認できます。フロントラインは8日周期、ハウジングは5日＋4日の抽選周期をもとに算出しています。</p>
+      <div className={split ? "split-view" : list ? "stack-view" : ""}>
+        <div className="calendar-shell" onPointerLeave={() => {leaveWeek(); if (!split) setHover(null);}}>
+          <div className="weekday-row">{WEEKDAYS.map((day, index) => <div key={day} className={index === 0 ? "sunday" : index === 6 ? "saturday" : ""}>{day}</div>)}</div>
+          <div className="calendar-grid">
+            {Array.from({ length: days.length / 7 }, (_, index) => (
+              <Fragment key={formatDateKey(days[index * 7])}>
+                <CalendarWeek dates={days.slice(index * 7, index * 7 + 7)}
+                  month={month.month} filter={filter} today={today} now={now} highlight={highlight}
+                  weekControl={filter !== "all" || expandAll ? undefined : {
+                    list, split, open: active === index, pinned: pin === index,
+                    enter: () => enterWeek(index), leave: leaveWeek, toggle: () => toggleWeek(index),
+                  }}
+                  onSelect={events => {leaveWeek(); setSelectedOfficialEvents(events);}}
+                  onSelectHousing={housing => {leaveWeek(); setSelectedHousing(housing);}} />
+                {list && narrow && active === index && agenda(index)}
+              </Fragment>
+            ))}
+          </div>
+        </div>
+        {split && agenda(active ?? 0)}
+      </div>
+      <p className="calendar-note">日付でその日の公式予定を確認できます。ハウジングの帯から応募・結果発表の期間をカレンダーに追加できます。</p>
       {selectedHousing && <HousingCalendarDialog housing={selectedHousing} onClose={() => setSelectedHousing(null)} />}
       {selectedOfficialEvents && <OfficialEventModal events={selectedOfficialEvents} now={now} onClose={() => setSelectedOfficialEvents(null)} />}
     </section>
