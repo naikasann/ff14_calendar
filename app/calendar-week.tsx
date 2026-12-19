@@ -48,6 +48,7 @@ type WeekProps = CalendarProps & {
 
 export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSelectHousing }: WeekProps) {
   const show = (category: CalendarFilter) => filter === "all" || filter === category;
+  const todayIndex = now === null ? -1 : dates.findIndex(date => isSameDate(date, today));
   const days = dates.map(date => ({
     date, key: formatDateKey(date), map: getFrontlineForDate(date),
     events: show("official") ? getOfficialEventsForDate(date) : [],
@@ -58,11 +59,13 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSel
   return (
     <div className="calendar-week">
       <div className="week-days">
-        {days.map(({ date, key, events, map }) => {
-          const current = isSameDate(date, today);
+        {days.map(({ date, key, events, map }, index) => {
+          const current = index === todayIndex;
           const contents = (
             <>
-              <span className="day-number" aria-current={current ? "date" : undefined}>{date.day}</span>
+              <span className="day-number" aria-current={current ? "date" : undefined}>
+                {current && <span className="today-label">今日</span>}{date.day}
+              </span>
               {show("frontline") && <span className="map-name" data-frontline={map.id} title={map.name}>
                 <span className="wide-name">{map.shortName}</span>
                 <span className="compact-name">{map.id === "worqor" ? "ウォコ" : map.shortName}</span>
@@ -70,7 +73,7 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSel
             </>
           );
           const className = `week-day${date.month !== month ? " outside" : ""}${current ? " current" : ""}`;
-          const label = `${date.month}月${date.day}日${show("frontline") ? " " + map.name : ""}`;
+          const label = `${current ? "今日、" : ""}${date.month}月${date.day}日${show("frontline") ? " " + map.name : ""}`;
           return events.length ? (
             <button key={key} type="button" className={className} onClick={() => onSelect(events)}
               aria-label={`${label}の公式予定${events.length}件を確認`} title={events.map(e => e.title).join(" / ")}>{contents}</button>
@@ -116,6 +119,9 @@ export function CalendarWeek({ dates, month, filter, today, now, onSelect, onSel
             );
           })}
         </div>
+      )}
+      {todayIndex >= 0 && (
+        <span className="today-column" aria-hidden="true" style={{ left: `calc(100% * ${todayIndex} / 7)` }} />
       )}
     </div>
   );

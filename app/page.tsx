@@ -211,7 +211,9 @@ function TodayPanel({ today, now }: { today: CalendarDate; now: number | null })
   return (
     <section className="today-section" id="today">
       <div className="section-heading">
-        <h1>{formatJapaneseDate(today)}の予定</h1>
+        <h1>{now === null ? "今日の予定" : (
+          <><span className="today-badge">今日</span><time dateTime={formatDateKey(today)}>{formatJapaneseDate(today)}</time></>
+        )}</h1>
         <div className="live-pill"><span />自動更新</div>
       </div>
       <div className="overview-grid">
@@ -530,10 +532,22 @@ export default function Home() {
   const [today, setToday] = useState<CalendarDate>({ year: 2026, month: 8, day: 14 });
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    const updateToday = () => { setToday(getJstToday()); setNow(Date.now()); };
+    let timer: number;
+    const updateToday = () => {
+      window.clearTimeout(timer);
+      const current = new Date();
+      setToday(getJstToday(current));
+      setNow(current.getTime());
+      timer = window.setTimeout(updateToday, 60_000 - current.getTime() % 60_000);
+    };
     updateToday();
-    const timer = window.setInterval(updateToday, 60_000);
-    return () => window.clearInterval(timer);
+    window.addEventListener("pageshow", updateToday);
+    document.addEventListener("visibilitychange", updateToday);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pageshow", updateToday);
+      document.removeEventListener("visibilitychange", updateToday);
+    };
   }, []);
 
   return (

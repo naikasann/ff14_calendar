@@ -10,6 +10,7 @@
   --cyan: #8dc8d0;
   --cyan-bright: #c4e8ec;
   --gold: #e8ba66;
+  --today: #b0e7d3;
 }
 
 * { box-sizing: border-box; }
@@ -47,6 +48,9 @@ main {
 .section-heading, .calendar-toolbar { display: flex; align-items: center; gap: 18px; }
 .section-heading { justify-content: space-between; margin-bottom: 15px; }
 .section-heading h1, .calendar-toolbar h2 { margin: 0; font-size: clamp(20px, 2vw, 24px); font-weight: 600; }
+.section-heading h1 { display: flex; align-items: center; gap: 10px; }
+.today-badge, .week-day.current .day-number { background: var(--today); color: #122720; border-radius: 6px; font-weight: 700; }
+.today-badge { padding: 4px 9px; font-size: 14px; line-height: 1.4; white-space: nowrap; }
 .overview-grid, .season-card, .pvp-series-card, .sources-section { border: 1px solid var(--line); background: var(--panel); }
 .overview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 9px; padding: 18px 0; }
 .summary-item { padding: 0 24px; }
@@ -164,13 +168,23 @@ main {
 .weekday-row { color: #c8d0db; background: #292f37; font-size: 14px; text-align: center; padding: 8px 0; }
 .sunday { color: #eba9ae; }
 .saturday { color: #a2cbff; }
-.calendar-week { border-top: 1px solid var(--line); padding-bottom: 7px; min-height: 70px;
+.calendar-week { position: relative; isolation: isolate; border-top: 1px solid var(--line); padding-bottom: 7px; min-height: 70px;
   background: repeating-linear-gradient(to right, transparent 0 calc(100% / 7 - 1px), #363d46 calc(100% / 7 - 1px) calc(100% / 7)); }
+.today-column { position: absolute; inset-block: 0; width: calc(100% / 7); z-index: -1; pointer-events: none;
+  background: rgba(142, 227, 198, .1); border: 1px solid #78baa6; border-top: 3px solid var(--today); border-radius: 5px; }
 .week-day { display: flex; gap: 6px; align-items: center; margin: 0; min-width: 0; border: none; background: none; color: var(--ink); padding: 7px 8px 4px; }
 button.week-day { cursor: pointer; }
 button.week-day:hover, button.week-day:focus-visible { background: #303740; outline-offset: -2px; }
 .day-number { display: grid; place-items: center; min-width: 29px; height: 29px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.current .day-number { background: #b0e7d3; color: #122720; border-radius: 50%; }
+.current .day-number { display: flex; align-items: center; justify-content: center; gap: 5px; padding-inline: 7px; line-height: 1; }
+.today-label { font-size: 11px; white-space: nowrap; }
+@media (min-width: 961px) {
+  .week-day.current { padding-inline: 6px 4px; }
+}
+@media (min-width: 961px) and (max-width: 1180px), (max-width: 540px) {
+  .week-day.current .day-number { flex-direction: column; gap: 2px; min-width: 34px; height: 33px; padding-inline: 3px; }
+  .today-label { font-size: 10px; }
+}
 /* Keep the same map accents across the summary, calendar and upcoming dates. */
 [data-frontline="seal"] { --map-color: #80deda; }
 [data-frontline="shatter"] { --map-color: #99c6ff; }
@@ -186,7 +200,6 @@ button.week-day:hover, button.week-day:focus-visible { background: #303740; outl
 }
 .outside .day-number { color: #939eae; }
 .outside .map-name { color: color-mix(in srgb, var(--map-color) 52%, #939eae); }
-.outside.current .day-number { color: #122720; }
 .compact-name, .short-title { display: none; }
 .week-tracks { grid-auto-flow: row dense; row-gap: 3px; margin-top: 3px; }
 .track { container-type: inline-size; margin: 0 5px; min-width: 0; padding: 0; border: 0; border-radius: 4px; text-align: left; color: #c2e5da; background: #2d4846; }
@@ -298,7 +311,8 @@ footer small { grid-column: 2; }
   .wide-name { display: none; }
   .compact-name { display: inline; }
   .map-name { font-size: clamp(10px, 2.9vw, 12px); }
-  .section-heading h1 { font-size: 18px; }
+  .section-heading h1 { font-size: 18px; gap: 7px; }
+  .today-badge { padding: 3px 7px; font-size: 12px; }
   .today-section { padding-top: 14px; }
   .section-heading { margin-bottom: 10px; gap: 5px; }
   .live-pill { font-size: 11px; padding: 0; }
