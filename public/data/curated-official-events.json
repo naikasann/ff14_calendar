@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-18T09:00:08.777Z",
+  "reviewedAt": "2026-12-19T09:00:54.981Z",
   "eventOverrides": {
     "campaign-08eed83e8433": {
       "type": "campaign",
@@ -517,7 +517,10 @@
     "campaign-d7e2ea535f5f",
     "campaign-8bea9d3f78ca",
     "event-b402f58fcf09",
-    "campaign-9616a7a06366"
+    "campaign-9616a7a06366",
+    "event-eaed09e82cbe-19",
+    "broadcast-c039264f2f0f",
+    "event-c039264f2f0f"
   ],
   "extraEvents": [],
   "reviewNotes": {
@@ -857,6 +860,21 @@
         }
       ],
       "policy": "応募開始は12月18日で時刻未公表。終日予定の終了日は翌日排他とし、1月11日23:59の締切と3月19日までの公開条件を概要に明記。"
+    },
+    "2026-12-19": {
+      "removedEnded": [
+        "event-eaed09e82cbe-19"
+      ],
+      "excludedArticles": [
+        {
+          "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/c039264f2f0fb39eeeff3a5e849b6c2c1805ef16",
+          "reason": "第49回FFXIVコミュニティ放送は12月25日19:00頃開始。終了時刻が未公表のため第48回と同様に掲載を保留。"
+        }
+      ],
+      "unchanged": [
+        "event-eaed09e82cbe-20"
+      ],
+      "policy": "ジャンプフェスタ2027は12月19日17:00に終了した初日のみ除外。12月20日分は維持。"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:00:08.777Z",
+  "generatedAt": "2026-12-19T09:00:54.981Z",
   "events": [
     {
       "id": "campaign-7e1c4366a70f",
@@ -50,16 +50,6 @@
       "allDay": true,
       "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/a41dba9e52ca6b7a79de35050d4a396cb08bfc11",
       "description": "「白銀のワンダラー」ベンチマークのキャラ作成画面か計測スコアの画像をXまたはBlueskyで公開し、応募ページに投稿URLを登録。抽選で2,500名にゲーム内アイテムが当たります。1月11日23:59締切。3月19日まで公開が必要です。"
-    },
-    {
-      "id": "event-eaed09e82cbe-19",
-      "type": "event",
-      "title": "ジャンプフェスタ2027 FFXIV出展（1日目）",
-      "start": "2026-12-19T09:00:00+09:00",
-      "end": "2026-12-19T17:00:00+09:00",
-      "allDay": false,
-      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/eaed09e82cbe3b287028b239b540eafde44352e7",
-      "description": "幕張メッセ国際展示場ホール5のスクウェア・エニックスブースにFFXIVが出展。モーグリやアルファとの記念撮影を実施し、参加者にステッカーを配布します。配布物はなくなり次第終了、最終入場は16:30です。"
     },
     {
       "id": "event-eaed09e82cbe-20",
